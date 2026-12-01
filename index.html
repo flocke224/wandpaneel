@@ -626,7 +626,7 @@ body.gmode .mbar,body.gmode .edge{display:none!important}
       <dt>Hilfslinien</dt><dd>Wandmitte, Augenhöhe (160 cm) und Goldener Schnitt – hilfreich für die TV-Höhe.</dd>
       <dt>Einheit</dt><dd>cm, mm oder Zoll. Alle Eingaben und Ausgaben stellen sich um.</dd>
     </dl>
-    <p class="gnote">Auf dem Handy sind die Maße anfangs ausgeblendet, damit die Wand groß genug bleibt. Einfach einschalten oder „Vergrößern“ nutzen.</p>
+    <p class="gnote">Beim Öffnen sind die Maße immer ausgeblendet, damit die Wand groß und übersichtlich bleibt. Einfach unter „Bemaßung und Ansicht“ einschalten oder „Vergrößern“ nutzen.</p>
   </section>
 
   <section class="gsec" id="g-material">
@@ -738,7 +738,7 @@ const D={wW:400,wH:260,wallC:'#e7e3dc',name:'',
  aFull:false,aPos:'c',aX:0,aW:242,aB:0,aH:244,aOn:-1,aOnGap:0,align:'c',snap:true,caps:false,joint:'top',wrap:'n',wrapM:'side',edgeM:'flush',cornerV:true,wDL:25,wDR:25,corner:'flush',
  bW:4.8,bT:2.4,bMax:50,bEdge:2,clr:0.5,doseD:6.8,chW:6,kGap:3,kMag:4,scrN:4,dowSp:50,
  bStock:250,bPrice:3.5,kerf:0.3,waste:0,capPrice:0,
- dims:true,ord:true,nums:true,person:false,guides:false,view:'p',theme:'auto',
+ dims:false,ord:false,nums:true,person:false,guides:false,view:'p',theme:'auto',
  obs:[
   {t:'dose',x:-100,y:30,w:15.2,h:8.1,n:2,ori:'h',hr:'c',vr:'b',cut:'hole'},
   {t:'dose',name:'Steckdose TV',x:30,y:105,w:8.1,h:8.1,n:1,ori:'h',hr:'c',vr:'b',cut:'hole'},
@@ -762,6 +762,8 @@ const $=id=>document.getElementById(id), svg=$('svg'), fig=$('fig'), root=docume
 const mig=w=>({...structuredClone(D),...w});
 let S=structuredClone(D),hist=[],fut=[];
 try{const s=JSON.parse(localStorage.getItem('wandpaneel')||'null');if(s)S=mig(s)}catch(e){}
+/* Beim Öffnen starten die Maße immer ausgeblendet */
+S.dims=false;S.ord=false;
 const num=Object.keys(D).filter(k=>typeof D[k]==='number');
 const LEN=['aOnGap','kGap','wDL','wDR','wW','wH','pW','pL','pT','slW','slG','aX','aW','aB','aH','bW','bT','bMax','bEdge','clr','doseD','chW','dowSp','bStock','kerf'];
 const fmt=(v,d=1)=>(+v).toLocaleString(LOC,{minimumFractionDigits:d,maximumFractionDigits:d});

@@ -133,7 +133,7 @@ python3 -m http.server 8000
 2. Unter **Settings → Pages** als Quelle den Branch `main` und den Ordner `/ (root)` wählen.
 3. Nach kurzer Zeit ist der Planer unter `https://<benutzername>.github.io/wandpaneel/` erreichbar.
 
-Nach Änderungen an `index.html` in `sw.js` die Versionsnummer (`wandpaneel-v1` → `v2`) hochzählen, damit installierte Apps die neue Version laden.
+Nach Änderungen an `index.html` in `sw.js` die Versionsnummer (`wandpaneel-v2` → `v3` usw.) hochzählen, damit installierte Apps die neue Version laden.
 
 ## Hinweise
 
